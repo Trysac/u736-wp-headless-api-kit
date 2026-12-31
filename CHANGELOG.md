@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add typed headless WordPress REST endpoints: declared parameters, fixed output shape, signed cursor pages, ETag and TTL cache, and `Kit::register()`.
 - Initial project structure from the factory utility template.

@@ -3,35 +3,21 @@
 ## Running
 
 ```sh
-php vendor/bin/phpunit   # PHPUnit tests, property tests included
-php scripts/check.php    # every gate, as CI and the factory run it
+composer install
+php vendor/bin/phpunit
 ```
 
-## Policy
+## Test files
 
-- Line coverage of `src/` (measured by PHPUnit with pcov or Xdebug) must stay at or above 80 %;
-  the gate fails below it.
-- Tests exercise the public API. They assert every observable effect: returned values, thrown
-  exceptions (`expectException`) and their messages.
-- Property tests state invariants such as idempotence or round trips: a data provider generates
-  inputs with `Random\Randomizer` over a seeded `Mt19937` engine, so every run checks the same cases.
-- Each bug fix starts with a failing test that reproduces it.
-- Tests are deterministic: no network, no wall clock, no dependence on test order (PHPUnit runs
-  them in random order).
+All tests are in `tests/`, in the namespace `Trysac\WpHeadlessApiKit\Tests`.
 
-## Tiers
+- `tests/CursorCacheTest.php`: cursor round trips for a fixed set of offsets (a data provider seeded with `mt_srand(42)`), rejection of a cursor signed with another secret, rejection of malformed cursors, negative offsets encoded as 0, `CacheStore` eviction of the oldest entries, expiry with an injected clock, the default clock, rejection of bad `CacheStore` arguments, `Permission` behaviour and `Response::header()` lookup.
+- `tests/EndpointTest.php`: out-of-range parameter refused with 400, conversion of values before the handler, output limited to declared fields, ETag and 304 handling, the cache expiring with the clock (test `the cache expires with the clock`), cache key independent of parameter order, user responses never cached, 403 for a refused user, cursor pagination over five items, conditional requests on cached pages, a changed cursor refused, missing permission and shape errors, a throwing handler giving a generic 500, bad handler results giving 500, rejection of bad configuration and the accessors.
+- `tests/KitTest.php`: `Kit::register()` calls `register_rest_route` once per endpoint with the namespace, methods, args and permission callback, using Brain Monkey doubles; `add()` refusing an endpoint without permission; namespace validation; and the WordPress callback adapting a request object, including a conditional request.
+- `tests/ParamShapeTest.php`: rejected integer inputs, integer conversion and defaults, required parameters, boolean and string conversion and rejection, declaration errors, `Shape` keeping only declared fields with casts, and `Shape` errors.
 
-- Local tier (every gate run, coverage measured here): unit and property tests, plus conformance
-  on small fixtures kept in the repository.
-- CI tier: conformance that needs an external tool or a download. Mark the test class or method
-  with `#[Group('conformance')]`; the tests gate excludes the group (`--exclude-group
-  conformance`) unless `scripts/check.php` runs with `FABRICA_CI=1`, while PHPStan always
-  analyses it. The CI `conformance` job sets `FABRICA_CI=1` and runs the full suite. Tools are
-  installed by the optional `ci/conformance-setup.sh` (bash, CI only; verify every download
-  against a pinned SHA-256), and tests call `self::markTestSkipped()` with a clear message when
-  their tool is missing.
+## Notes
 
-## Layout
-
-Tests live in `tests/` in the namespace `Trysac\WpHeadlessApiKit\Tests`, one `*Test.php` class per
-area. Fixtures and golden files go in `tests/fixtures/` (read them with `__DIR__ . '/fixtures/...'`).
+- The tests use no network and no wall clock; the cache tests inject a clock.
+- The WordPress callback branch that returns `WP_REST_Response` is not covered: the tests never define that class.
+- The library has not been run inside a WordPress site.
