@@ -11,3 +11,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Add typed headless WordPress REST endpoints: declared parameters, fixed output shape, signed cursor pages, ETag and TTL cache, and `Kit::register()`.
 - Initial project structure from the factory utility template.
+
+### Fixed
+
+- Refuse integer strings such as `-0` and `007`, and names, namespaces, routes and cursors that end with a newline.

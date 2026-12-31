@@ -43,7 +43,7 @@ final class Endpoint
      */
     public static function get(string $route, callable $handler): self
     {
-        if (1 !== preg_match('#^/[\x21-\x7e]{0,199}$#', $route)) {
+        if (1 !== preg_match('#^/[\x21-\x7e]{0,199}\z#', $route)) {
             throw new \InvalidArgumentException('invalid route');
         }
 

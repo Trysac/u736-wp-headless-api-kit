@@ -103,7 +103,7 @@ final class Param
 
     private static function checkName(string $name): void
     {
-        if (1 !== preg_match('/^[A-Za-z_][A-Za-z0-9_]{0,63}$/', $name)) {
+        if (1 !== preg_match('/^[A-Za-z_][A-Za-z0-9_]{0,63}\z/', $name)) {
             throw new \InvalidArgumentException('invalid parameter name');
         }
     }
@@ -112,7 +112,7 @@ final class Param
     {
         if (is_int($raw)) {
             $value = $raw;
-        } elseif (is_string($raw) && 1 === preg_match('/^-?[0-9]{1,18}$/', $raw)) {
+        } elseif (is_string($raw) && 1 === preg_match('/^(?:0|-?[1-9][0-9]{0,17})\z/', $raw)) {
             $value = (int) $raw;
         } else {
             throw new InvalidParameterException($this->name);

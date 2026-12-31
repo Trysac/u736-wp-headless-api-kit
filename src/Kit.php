@@ -19,7 +19,7 @@ final class Kit
      */
     public function __construct(private readonly string $namespace)
     {
-        if (1 !== preg_match('#^[A-Za-z0-9_-]+/v[0-9]+$#', $namespace)) {
+        if (1 !== preg_match('#^[A-Za-z0-9_-]+/v[0-9]+\z#', $namespace)) {
             throw new \InvalidArgumentException('the namespace must look like site/v1');
         }
     }
@@ -96,6 +96,7 @@ final class Kit
     }
 
     /**
+     * Names the WordPress function that registers a route.
      */
     private static function registerName(): string
     {

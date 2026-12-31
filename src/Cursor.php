@@ -29,11 +29,11 @@ final class Cursor
      */
     public static function decode(string $cursor, string $secret): int
     {
-        if ('' === $cursor || strlen($cursor) > self::MAX_LENGTH || 1 !== preg_match('/^[A-Za-z0-9_-]+$/', $cursor)) {
+        if ('' === $cursor || strlen($cursor) > self::MAX_LENGTH || 1 !== preg_match('/^[A-Za-z0-9_-]+\z/', $cursor)) {
             throw new InvalidCursorException();
         }
         $raw = base64_decode(strtr($cursor, '-_', '+/'), true);
-        if (false === $raw || 1 !== preg_match('/^([0-9]{1,9})\.([0-9a-f]{16})$/', $raw, $m)) {
+        if (false === $raw || 1 !== preg_match('/^([0-9]{1,9})\.([0-9a-f]{16})\z/', $raw, $m)) {
             throw new InvalidCursorException();
         }
         $expected = substr(hash_hmac('sha256', $m[1], $secret), 0, 16);

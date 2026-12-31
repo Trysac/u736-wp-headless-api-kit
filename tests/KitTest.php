@@ -85,6 +85,12 @@ final class KitTest extends TestCase
         new Kit('bad namespace');
     }
 
+    public function testNamespaceWithATrailingNewlineIsRefused(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        new Kit("site/v1\n");
+    }
+
     public function testCallbackAdaptsTheRequest(): void
     {
         $request = new class {

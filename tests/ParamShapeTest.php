@@ -39,6 +39,10 @@ final class ParamShapeTest extends TestCase
         yield 'huge' => ['99999999999999999999'];
 
         yield 'space' => [' 5'];
+
+        yield 'trailing newline' => ["5\n"];
+
+        yield 'leading zeros' => ['007'];
     }
 
     #[DataProvider('badInts')]
@@ -56,6 +60,21 @@ final class ParamShapeTest extends TestCase
         self::assertSame(20, $param->resolve([]));
         self::assertSame('per_page', $param->name());
         self::assertSame('integer', $param->wpType());
+    }
+
+    public function testNegativeZeroIsRefusedAndNegativeNumbersAreAccepted(): void
+    {
+        $param = Param::int('offset', -5, 5);
+        self::assertSame(-3, $param->resolve(['offset' => '-3']));
+        self::assertSame(0, $param->resolve(['offset' => '0']));
+        $this->expectException(InvalidParameterException::class);
+        $param->resolve(['offset' => '-0']);
+    }
+
+    public function testNameWithATrailingNewlineIsRefused(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        Param::bool("flag\n");
     }
 
     public function testRequiredParameter(): void

@@ -60,7 +60,7 @@ In WordPress, `(new Kit('site/v1'))->add($endpoint)->register();` calls `registe
 ### Limits and options
 
 - Route: at most 200 printable ASCII characters, starting with `/`.
-- Integer parameters given as strings accept up to 18 digits; string parameters default to a maximum length of 200.
+- Integer parameters given as strings accept up to 18 digits without leading zeros; string parameters default to a maximum length of 200.
 - Page size: 1 to 100. The cursor secret needs at least 16 characters. Cursors are at most 200 characters long.
 - A kit holds at most 200 endpoints.
 - The cache lives in memory within one PHP process. It is used only by public endpoints. When `maxEntries` is exceeded, the oldest entries are evicted. Expired entries are removed when they are read.
