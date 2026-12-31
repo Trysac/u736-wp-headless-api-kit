@@ -1,0 +1,39 @@
+{
+    "name": "trysac/u736-wp-headless-api-kit",
+    "description": "Typed REST endpoints for headless WordPress: declared parameters, stable JSON output, cursor pages and a cache with ETag",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Miguel Gomez"
+        }
+    ],
+    "homepage": "https://github.com/Trysac/u736-wp-headless-api-kit",
+    "require": {
+        "php": ">=8.4"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "phpstan/phpstan": "^2.3",
+        "phpstan/phpstan-phpunit": "^2.1",
+        "phpstan/phpstan-strict-rules": "^2.1",
+        "phpunit/phpunit": "^13.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Trysac\\WpHeadlessApiKit\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Trysac\\WpHeadlessApiKit\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": false,
+        "platform": {
+            "php": "8.4.1"
+        },
+        "sort-packages": true
+    }
+}
