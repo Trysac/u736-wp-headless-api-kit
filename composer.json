@@ -13,6 +13,7 @@
         "php": ">=8.4"
     },
     "require-dev": {
+        "brain/monkey": ">=2.6,<3",
         "friendsofphp/php-cs-fixer": "^3.95",
         "phpstan/phpstan": "^2.3",
         "phpstan/phpstan-phpunit": "^2.1",
